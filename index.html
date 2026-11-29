@@ -34,7 +34,6 @@ body {
   line-height:1.55;
 }
 
-/* HEADER */
 header {
   background:var(--navy);
   color:white;
@@ -59,11 +58,8 @@ header {
   white-space:nowrap;
 }
 
-.brand span {
-  color:var(--orange);
-}
+.brand span { color:var(--orange); }
 
-/* PAGE LAYOUT */
 main {
   width:min(920px, calc(100% - 28px));
   margin:36px auto 70px;
@@ -91,9 +87,7 @@ h2 {
   margin-top:0;
 }
 
-#home h1 {
-  color:var(--orange);
-}
+#home h1 { color:var(--orange); }
 
 p { color:#475569; }
 
@@ -132,7 +126,6 @@ p { color:#475569; }
   color:#a94d00;
 }
 
-/* FORM */
 label {
   display:block;
   color:var(--navy);
@@ -141,7 +134,7 @@ label {
   margin:17px 0 7px;
 }
 
-input, textarea {
+input, textarea, select {
   width:100%;
   border:1px solid #cbd5e1;
   border-radius:9px;
@@ -152,7 +145,7 @@ input, textarea {
   background:white;
 }
 
-input:focus, textarea:focus {
+input:focus, textarea:focus, select:focus {
   outline:3px solid rgba(23,105,170,.13);
   border-color:var(--blue);
 }
@@ -163,7 +156,6 @@ input:focus, textarea:focus {
   gap:0 18px;
 }
 
-/* BUTTONS */
 button, .button {
   border:0;
   border-radius:9px;
@@ -220,7 +212,6 @@ button:disabled {
   color:var(--muted);
 }
 
-/* SIGNATURE PAD */
 .signature-wrap {
   border:2px solid #cbd5e1;
   border-radius:12px;
@@ -255,7 +246,6 @@ button:disabled {
   font-size:12px;
 }
 
-/* MESSAGES */
 .error {
   color:#b42318;
   font-size:13px;
@@ -269,7 +259,6 @@ button:disabled {
   font-weight:700;
 }
 
-/* PAYMENT */
 .payment-option {
   border:1px solid var(--line);
   border-radius:12px;
@@ -294,7 +283,6 @@ button:disabled {
   margin:8px 0;
 }
 
-/* FOOTER */
 footer {
   text-align:center;
   color:#718096;
@@ -302,7 +290,6 @@ footer {
   padding:0 20px 35px;
 }
 
-/* AGREEMENT PREVIEW */
 .agreement-preview {
   background:white;
   border:1px solid var(--line);
@@ -319,6 +306,9 @@ footer {
   font-size:10.5pt;
   line-height:1.38;
   background:white;
+  overflow:visible!important;
+  overflow-wrap:normal;
+  word-break:normal;
 }
 
 #agreementDocument h2 {
@@ -351,7 +341,6 @@ footer {
   word-break:normal;
 }
 
-/* Keep complete lines and blocks together when creating the PDF. */
 #agreementDocument h2,
 #agreementDocument .signature-section,
 #agreementDocument .signature-section p,
@@ -361,12 +350,6 @@ footer {
 #agreementDocument td {
   page-break-inside:avoid;
   break-inside:avoid;
-}
-
-#agreementDocument {
-  overflow:visible !important;
-  overflow-wrap:normal;
-  word-break:normal;
 }
 
 #agreementDocument .field {
@@ -403,30 +386,19 @@ footer {
   margin-top:25px;
 }
 
-#agreementDocument .legal {
-  white-space:normal;
-}
+#agreementDocument .legal { white-space:normal; }
 
 @media(max-width:620px) {
   .grid { grid-template-columns:1fr; }
-
   header { padding:18px 12px; }
-
-  .header-inner {
-    justify-content:center;
-  }
-
+  .header-inner { justify-content:center; }
   .brand {
     font-size:clamp(15px, 4.1vw, 23px);
     letter-spacing:0;
   }
-
   .button-row { flex-direction:column; }
-
   .button-row button { width:100%; }
-
   .panel { padding:22px 18px; }
-
   .agreement-preview { padding:12px; }
 }
 
@@ -488,18 +460,10 @@ footer {
     <form id="schoolForm" onsubmit="return false">
 
       <label for="customerName">School / Customer Name *</label>
-      <input
-        id="customerName"
-        required
-        placeholder="Example: Riverside Elementary"
-      >
+      <input id="customerName" required placeholder="Example: Riverside Elementary">
 
       <label for="customerGrades">Grades *</label>
-      <input
-        id="customerGrades"
-        required
-        placeholder="Example: K–5 or Grades 1–6"
-      >
+      <input id="customerGrades" required placeholder="Example: K–5 or Grades 1–6">
 
       <label for="eventName">Event Name</label>
       <select id="eventName">
@@ -521,38 +485,20 @@ footer {
       </div>
 
       <label for="eventLocation">Event Location *</label>
-      <input
-        id="eventLocation"
-        required
-        placeholder="School address or event location"
-      >
+      <input id="eventLocation" required placeholder="School address or event location">
 
       <label for="customerTitle">Your Title / Position *</label>
-      <input
-        id="customerTitle"
-        required
-        placeholder="Example: Principal, PTO President"
-      >
+      <input id="customerTitle" required placeholder="Example: Principal, PTO President">
 
       <div class="grid">
         <div>
           <label for="customerPhone">Phone Number *</label>
-          <input
-            id="customerPhone"
-            type="tel"
-            required
-            placeholder="(509) 555-1234"
-          >
+          <input id="customerPhone" type="tel" required placeholder="(509) 555-1234">
         </div>
 
         <div>
           <label for="customerEmail">Email Address *</label>
-          <input
-            id="customerEmail"
-            type="email"
-            required
-            placeholder="you@school.org"
-          >
+          <input id="customerEmail" type="email" required placeholder="you@school.org">
         </div>
       </div>
 
@@ -568,11 +514,7 @@ footer {
         <div class="signature-tools">
           <span class="small-note">Draw your signature above</span>
 
-          <button
-            type="button"
-            class="outline"
-            onclick="clearSignature()"
-          >
+          <button type="button" class="outline" onclick="clearSignature()">
             Clear / Redraw
           </button>
         </div>
@@ -581,19 +523,11 @@ footer {
       <div id="formError" class="error" role="alert"></div>
 
       <div class="button-row">
-        <button
-          type="button"
-          class="outline"
-          onclick="showPage('home')"
-        >
+        <button type="button" class="outline" onclick="showPage('home')">
           Back
         </button>
 
-        <button
-          type="button"
-          class="primary"
-          onclick="prepareAgreement()"
-        >
+        <button type="button" class="primary" onclick="prepareAgreement()">
           Review Agreement →
         </button>
       </div>
@@ -619,25 +553,15 @@ footer {
     <div id="submitStatus" class="small-note" style="margin-top:15px"></div>
 
     <div class="button-row">
-      <button
-        class="outline"
-        onclick="showPage('formPage')"
-      >
+      <button class="outline" onclick="showPage('formPage')">
         Back to Edit
       </button>
 
-      <button
-        class="secondary"
-        onclick="downloadAgreement()"
-      >
+      <button class="secondary" onclick="downloadAgreement()">
         Download PDF
       </button>
 
-      <button
-        class="primary"
-        id="submitButton"
-        onclick="submitAgreement()"
-      >
+      <button class="primary" id="submitButton" onclick="submitAgreement()">
         Submit Agreement →
       </button>
     </div>
@@ -705,17 +629,11 @@ footer {
     </p>
 
     <div class="button-row">
-      <button
-        class="outline"
-        onclick="showPage('agreementPage')"
-      >
+      <button class="outline" onclick="showPage('agreementPage')">
         Back to Agreement
       </button>
 
-      <button
-        class="primary"
-        onclick="showPage('thankYouPage')"
-      >
+      <button class="primary" onclick="showPage('thankYouPage')">
         Continue →
       </button>
     </div>
@@ -741,10 +659,7 @@ footer {
       <a href="mailto:Bradley@apexleadershipco.com">Bradley@apexleadershipco.com</a>.
     </p>
 
-    <button
-      class="secondary"
-      onclick="showPage('paymentPage')"
-    >
+    <button class="secondary" onclick="showPage('paymentPage')">
       View Payment Options
     </button>
   </section>
@@ -767,10 +682,9 @@ footer {
 <script>
 
 /*
-  IMPORTANT:
-  After deploying Google Apps Script, paste its Web App URL below.
+  GOOGLE APPS SCRIPT WEB APP URL
 */
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyE3vEOH94TCO-pvHuTfU6NNGZQ0NKBAZtDZ6ossfo33DSYBZs_gy_qyGqEUoDEU0v3tg/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwPPj-4kc_Z1NypM3F-KKY_Gaip999bPAPBK6TUgL6cXhYDoWCEt1d02q3ARbvcPkWCXw/exec";
 
 
 /* -------------------------------------------------------
@@ -910,11 +824,6 @@ function showPage(id) {
     behavior:"smooth"
   });
 
-  /*
-    IMPORTANT:
-    Resize the signature canvas only after its page is visible.
-    This fixes the original zero-width canvas issue.
-  */
   if (id === "formPage") {
     requestAnimationFrame(() => {
       requestAnimationFrame(resizeSignatureCanvas);
@@ -945,7 +854,6 @@ function setupSignature() {
   canvas.addEventListener("pointercancel", stopSignature);
   canvas.addEventListener("lostpointercapture", stopSignature);
 
-  // The form starts hidden, so the first usable resize happens when it opens.
   requestAnimationFrame(resizeSignatureCanvas);
 
   if ("ResizeObserver" in window) {
@@ -973,8 +881,8 @@ function resizeSignatureCanvas() {
 
   if (canvas.width === newWidth && canvas.height === newHeight) return;
 
-  // Preserve anything already drawn when the canvas changes size.
   let previousCanvas = null;
+
   if (signatureHasInk && canvas.width > 0 && canvas.height > 0) {
     previousCanvas = document.createElement("canvas");
     previousCanvas.width = canvas.width;
@@ -988,7 +896,6 @@ function resizeSignatureCanvas() {
   ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  // All drawing coordinates below are expressed in CSS pixels.
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   configureSignatureBrush();
 
@@ -1011,9 +918,10 @@ function configureSignatureBrush() {
 
 function getPointerPosition(event) {
   const rect = canvas.getBoundingClientRect();
+
   return {
-    x: event.clientX - rect.left,
-    y: event.clientY - rect.top
+    x:event.clientX - rect.left,
+    y:event.clientY - rect.top
   };
 }
 
@@ -1034,6 +942,7 @@ function startSignature(event) {
   }
 
   const point = getPointerPosition(event);
+
   ctx.beginPath();
   ctx.moveTo(point.x, point.y);
   ctx.lineTo(point.x + 0.1, point.y + 0.1);
@@ -1047,6 +956,7 @@ function drawSignature(event) {
   if (!signatureDrawing || !ctx || event.pointerId !== activePointerId) return;
 
   event.preventDefault();
+
   const point = getPointerPosition(event);
   ctx.lineTo(point.x, point.y);
   ctx.stroke();
@@ -1064,6 +974,7 @@ function stopSignature(event) {
 
   signatureDrawing = false;
   activePointerId = null;
+
   if (ctx) ctx.closePath();
 }
 
@@ -1086,6 +997,7 @@ function clearSignature() {
   signatureDrawing = false;
   activePointerId = null;
 }
+
 
 /* -------------------------------------------------------
    FORM DATA AND HELPERS
@@ -1140,10 +1052,6 @@ function prepareAgreement() {
 
   if (!form.reportValidity()) return;
 
-  /*
-    Check that the signature canvas is actually visible
-    and has been signed.
-  */
   if (!signatureHasInk) {
     error.textContent = "Please draw your signature before continuing.";
     return;
@@ -1165,6 +1073,7 @@ function prepareAgreement() {
   }
 
   const today = new Date();
+
   const effectiveDate = [
     today.getFullYear(),
     String(today.getMonth() + 1).padStart(2, "0"),
@@ -1214,7 +1123,6 @@ function prepareAgreement() {
     );
 
   document.getElementById("agreementDocument").innerHTML = html;
-
   document.getElementById("submitStatus").textContent = "";
 
   showPage("agreementPage");
@@ -1240,25 +1148,37 @@ async function makePdfBlob() {
 
   const options = {
     margin:[12,12,12,12],
+
     filename,
+
     image:{
       type:"jpeg",
       quality:0.97
     },
+
     html2canvas:{
       scale:2,
       useCORS:true,
       backgroundColor:"#ffffff",
       logging:false
     },
+
     jsPDF:{
       unit:"mm",
       format:"letter",
       orientation:"portrait"
     },
+
     pagebreak:{
       mode:["css","legacy"],
-      avoid:["p", "h2", "h3", "tr", ".signature-section", ".signature-section p"]
+      avoid:[
+        "p",
+        "h2",
+        "h3",
+        "tr",
+        ".signature-section",
+        ".signature-section p"
+      ]
     }
   };
 
@@ -1321,7 +1241,7 @@ function submitAgreement() {
 
   if (!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
     status.innerHTML =
-      '<span class="error">The submission service has not been connected yet. Please contact Bradley.</span>';
+      '<span class="error">The submission service is not connected. Please contact Bradley.</span>';
     return;
   }
 
@@ -1335,123 +1255,180 @@ function submitAgreement() {
 
   button.disabled = true;
   button.textContent = "Preparing PDF...";
-  status.textContent =
-    "Preparing your signed agreement for submission...";
+  status.textContent = "Preparing your signed agreement...";
 
   makePdfBlob()
-    .then(blob => {
+
+    .then(blob => new Promise((resolve, reject) => {
+
       const reader = new FileReader();
 
-      reader.onloadend = () => {
-        if (reader.error) {
-          throw new Error("The PDF could not be read for submission.");
-        }
-
-        const base64 = String(reader.result).split(",")[1];
-        const data = getFormData();
-        const form = document.createElement("form");
-
-        form.method = "POST";
-        form.action = GOOGLE_SCRIPT_URL;
-        form.target = "submissionFrame";
-        form.style.display = "none";
-
-        const fields = {
-          pdfBase64:base64,
-          filename:
-            "Apex-Event-Agreement-" +
-            data.customer.replace(/[^a-z0-9]+/gi, "-") +
-            ".pdf",
-          customerName:data.customer,
-          customerEmail:data.email,
-          eventDate:
-            formatDate(data.start) +
-            (data.end !== data.start
-              ? " – " + formatDate(data.end)
-              : ""),
-          website:"Inland Apex Leadership Co. website",
-          websiteEmail:"Bradley@apexleadershipco.com",
-          websitePhone:data.phone,
-          websiteTitle:data.title,
-          websiteLocation:data.location,
-          websiteHoneypot:""
-        };
-
-        Object.entries(fields).forEach(([name, value]) => {
-          const input = document.createElement("input");
-          input.type = "hidden";
-          input.name = name;
-          input.value = value;
-          form.appendChild(input);
-        });
-
-        let responseTimer = null;
-        let responseReceived = false;
-
-        const cleanup = () => {
-          if (responseTimer) clearTimeout(responseTimer);
-          submissionFrame.removeEventListener("load", handleFrameLoad);
-        };
-
-        const handleFrameLoad = () => {
-          // The iframe load event confirms that the endpoint returned a page,
-          // but browser security prevents this page from reading Google's
-          // cross-origin JSON response to distinguish success from server error.
-          if (responseReceived) return;
-          responseReceived = true;
-          cleanup();
-
-          status.innerHTML =
-            '<span class="success">Google Apps Script responded to the submission.</span> ' +
-            'Please verify that the PDF appears in your Google Drive folder and that the emails arrived before considering the submission complete.';
-
-          button.disabled = false;
-          button.textContent = "Submit Again";
-        };
-
-        // Listen before submitting so the response navigation is not missed.
-        submissionFrame.addEventListener("load", handleFrameLoad);
-
-        document.body.appendChild(form);
-        status.textContent =
-          "Submitting your signed agreement to Google. Please keep this page open...";
-        button.textContent = "Submitting...";
-
-        form.submit();
-        form.remove();
-
-        // Only show a warning if no response page loads at all.
-        responseTimer = setTimeout(() => {
-          if (responseReceived) return;
-          cleanup();
-
-          status.innerHTML =
-            '<span class="error">No response was detected from Google Apps Script. The agreement may not have been received. Please check Google Drive and your email, then try again or contact Bradley.</span>';
-
-          button.disabled = false;
-          button.textContent = "Try Submission Again";
-        }, 60000);
+      reader.onload = () => {
+        resolve(String(reader.result).split(",")[1]);
       };
 
       reader.onerror = () => {
-        status.innerHTML =
-          '<span class="error">We could not read the PDF for submission. Please try again.</span>';
-        button.disabled = false;
-        button.textContent = "Submit Agreement →";
+        reject(new Error("The PDF could not be read for submission."));
       };
 
       reader.readAsDataURL(blob);
+
+    }))
+
+    .then(base64 => {
+
+      const data = getFormData();
+
+      const form = document.createElement("form");
+
+      form.method = "POST";
+      form.action = GOOGLE_SCRIPT_URL;
+      form.target = "submissionFrame";
+      form.style.display = "none";
+
+      const fields = {
+        pdfBase64:base64,
+
+        filename:
+          "Apex-Event-Agreement-" +
+          data.customer.replace(/[^a-z0-9]+/gi, "-") +
+          ".pdf",
+
+        customerName:data.customer,
+        customerEmail:data.email,
+
+        eventDate:
+          formatDate(data.start) +
+          (data.end !== data.start
+            ? " – " + formatDate(data.end)
+            : ""),
+
+        website:"Inland Apex Leadership Co. website",
+        websiteEmail:"Bradley@apexleadershipco.com",
+        websitePhone:data.phone,
+        websiteTitle:data.title,
+        websiteLocation:data.location,
+        websiteHoneypot:""
+      };
+
+      Object.entries(fields).forEach(([name, value]) => {
+
+        const input = document.createElement("input");
+
+        input.type = "hidden";
+        input.name = name;
+        input.value = value;
+
+        form.appendChild(input);
+
+      });
+
+      let finished = false;
+      let responseTimer;
+
+      const finish = (success, message) => {
+
+        if (finished) return;
+
+        finished = true;
+
+        clearTimeout(responseTimer);
+
+        window.removeEventListener(
+          "message",
+          handleSubmissionMessage
+        );
+
+        button.disabled = false;
+
+        if (success) {
+
+          status.innerHTML =
+            '<span class="success">Your signed agreement was emailed successfully.</span>';
+
+          button.textContent = "Submitted";
+
+          // Move the customer directly to reservation deposit options.
+          showPage("paymentPage");
+
+        } else {
+
+          status.innerHTML =
+            '<span class="error">' +
+            escapeHtml(
+              message || "The agreement email could not be sent."
+            ) +
+            '</span>';
+
+          button.textContent = "Try Submission Again";
+
+        }
+
+      };
+
+      const handleSubmissionMessage = event => {
+
+        // Only accept messages from the hidden Google submission iframe.
+        if (event.source !== submissionFrame.contentWindow) return;
+
+        if (
+          !event.data ||
+          event.data.type !== "APEX_AGREEMENT_SUBMISSION"
+        ) return;
+
+        finish(
+          Boolean(event.data.success),
+          event.data.message
+        );
+
+      };
+
+      window.addEventListener(
+        "message",
+        handleSubmissionMessage
+      );
+
+      document.body.appendChild(form);
+
+      status.textContent =
+        "Sending your signed agreement to Bradley. Please keep this page open...";
+
+      button.textContent = "Sending Email...";
+
+      // Allow up to 60 seconds for Google to process the email.
+      responseTimer = setTimeout(() => {
+
+        finish(
+          false,
+          "We did not receive confirmation from the email service. Please try again or contact Bradley before leaving this page."
+        );
+
+      }, 60000);
+
+      form.submit();
+      form.remove();
+
     })
+
     .catch(error => {
+
       console.error(error);
+
       status.innerHTML =
-        '<span class="error">PDF creation or submission preparation failed: ' +
-        escapeHtml(error.message || "Unknown error") +
+        '<span class="error">' +
+        escapeHtml(
+          error.message ||
+          "PDF creation or submission preparation failed."
+        ) +
         '</span>';
+
       button.disabled = false;
       button.textContent = "Submit Agreement →";
+
     });
+
 }
+
 
 /* -------------------------------------------------------
    INITIALIZE
