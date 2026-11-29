@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -142,7 +141,7 @@ label {
   margin:17px 0 7px;
 }
 
-input, textarea, select {
+input, textarea {
   width:100%;
   border:1px solid #cbd5e1;
   border-radius:9px;
@@ -153,7 +152,7 @@ input, textarea, select {
   background:white;
 }
 
-input:focus, textarea:focus, select:focus {
+input:focus, textarea:focus {
   outline:3px solid rgba(23,105,170,.13);
   border-color:var(--blue);
 }
@@ -336,11 +335,38 @@ footer {
   font-size:11pt;
   margin:15px 0 4px;
   page-break-after:avoid;
+  break-after:avoid;
+  page-break-inside:avoid;
+  break-inside:avoid;
 }
 
 #agreementDocument p {
   color:#111;
   margin:7px 0;
+  orphans:3;
+  widows:3;
+  page-break-inside:avoid;
+  break-inside:avoid;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+
+/* Keep complete lines and blocks together when creating the PDF. */
+#agreementDocument h2,
+#agreementDocument .signature-section,
+#agreementDocument .signature-section p,
+#agreementDocument .signature-section img,
+#agreementDocument tr,
+#agreementDocument th,
+#agreementDocument td {
+  page-break-inside:avoid;
+  break-inside:avoid;
+}
+
+#agreementDocument {
+  overflow:visible !important;
+  overflow-wrap:normal;
+  word-break:normal;
 }
 
 #agreementDocument .field {
@@ -741,8 +767,8 @@ footer {
 <script>
 
 /*
-  GOOGLE APPS SCRIPT WEB APP URL
-  This is your actual deployed URL.
+  IMPORTANT:
+  After deploying Google Apps Script, paste its Web App URL below.
 */
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyE3vEOH94TCO-pvHuTfU6NNGZQ0NKBAZtDZ6ossfo33DSYBZs_gy_qyGqEUoDEU0v3tg/exec";
 
@@ -885,6 +911,7 @@ function showPage(id) {
   });
 
   /*
+    IMPORTANT:
     Resize the signature canvas only after its page is visible.
     This fixes the original zero-width canvas issue.
   */
@@ -1060,7 +1087,6 @@ function clearSignature() {
   activePointerId = null;
 }
 
-
 /* -------------------------------------------------------
    FORM DATA AND HELPERS
 ------------------------------------------------------- */
@@ -1231,7 +1257,8 @@ async function makePdfBlob() {
       orientation:"portrait"
     },
     pagebreak:{
-      mode:["css","legacy"]
+      mode:["css","legacy"],
+      avoid:["p", "h2", "h3", "tr", ".signature-section", ".signature-section p"]
     }
   };
 
@@ -1290,6 +1317,7 @@ async function downloadAgreement() {
 function submitAgreement() {
   const status = document.getElementById("submitStatus");
   const button = document.getElementById("submitButton");
+  const submissionFrame = document.getElementById("submissionFrame");
 
   if (!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
     status.innerHTML =
@@ -1303,20 +1331,24 @@ function submitAgreement() {
     return;
   }
 
+  if (button.disabled) return;
+
   button.disabled = true;
   button.textContent = "Preparing PDF...";
-
   status.textContent =
-    "Preparing your signed agreement for secure submission...";
+    "Preparing your signed agreement for submission...";
 
   makePdfBlob()
     .then(blob => {
       const reader = new FileReader();
 
       reader.onloadend = () => {
+        if (reader.error) {
+          throw new Error("The PDF could not be read for submission.");
+        }
+
         const base64 = String(reader.result).split(",")[1];
         const data = getFormData();
-
         const form = document.createElement("form");
 
         form.method = "POST";
@@ -1326,21 +1358,17 @@ function submitAgreement() {
 
         const fields = {
           pdfBase64:base64,
-
           filename:
             "Apex-Event-Agreement-" +
             data.customer.replace(/[^a-z0-9]+/gi, "-") +
             ".pdf",
-
           customerName:data.customer,
           customerEmail:data.email,
-
           eventDate:
             formatDate(data.start) +
             (data.end !== data.start
               ? " – " + formatDate(data.end)
               : ""),
-
           website:"Inland Apex Leadership Co. website",
           websiteEmail:"Bradley@apexleadershipco.com",
           websitePhone:data.phone,
@@ -1351,41 +1379,63 @@ function submitAgreement() {
 
         Object.entries(fields).forEach(([name, value]) => {
           const input = document.createElement("input");
-
           input.type = "hidden";
           input.name = name;
           input.value = value;
-
           form.appendChild(input);
         });
 
-        document.body.appendChild(form);
+        let responseTimer = null;
+        let responseReceived = false;
 
+        const cleanup = () => {
+          if (responseTimer) clearTimeout(responseTimer);
+          submissionFrame.removeEventListener("load", handleFrameLoad);
+        };
+
+        const handleFrameLoad = () => {
+          // The iframe load event confirms that the endpoint returned a page,
+          // but browser security prevents this page from reading Google's
+          // cross-origin JSON response to distinguish success from server error.
+          if (responseReceived) return;
+          responseReceived = true;
+          cleanup();
+
+          status.innerHTML =
+            '<span class="success">Google Apps Script responded to the submission.</span> ' +
+            'Please verify that the PDF appears in your Google Drive folder and that the emails arrived before considering the submission complete.';
+
+          button.disabled = false;
+          button.textContent = "Submit Again";
+        };
+
+        // Listen before submitting so the response navigation is not missed.
+        submissionFrame.addEventListener("load", handleFrameLoad);
+
+        document.body.appendChild(form);
         status.textContent =
-          "Submitting... Please keep this page open while the agreement is sent.";
+          "Submitting your signed agreement to Google. Please keep this page open...";
+        button.textContent = "Submitting...";
 
         form.submit();
         form.remove();
 
-        /*
-          This fallback does not prove the email was delivered.
-          It simply gives the submission process time to complete.
-          Confirm receipt in the Google Drive folder and email inbox.
-        */
-        setTimeout(() => {
+        // Only show a warning if no response page loads at all.
+        responseTimer = setTimeout(() => {
+          if (responseReceived) return;
+          cleanup();
+
           status.innerHTML =
-            '<span class="error">Please confirm receipt with Bradley before leaving this page. Keep your downloaded PDF for your records.</span>';
+            '<span class="error">No response was detected from Google Apps Script. The agreement may not have been received. Please check Google Drive and your email, then try again or contact Bradley.</span>';
 
           button.disabled = false;
           button.textContent = "Try Submission Again";
-
-        }, 20000);
+        }, 60000);
       };
 
       reader.onerror = () => {
         status.innerHTML =
-          "<span class=\"error\">We couldn't prepare the PDF for submission. Please try again.</span>";
-
+          '<span class="error">We could not read the PDF for submission. Please try again.</span>';
         button.disabled = false;
         button.textContent = "Submit Agreement →";
       };
@@ -1394,15 +1444,14 @@ function submitAgreement() {
     })
     .catch(error => {
       console.error(error);
-
       status.innerHTML =
-        '<span class="error">PDF creation failed. Please try again.</span>';
-
+        '<span class="error">PDF creation or submission preparation failed: ' +
+        escapeHtml(error.message || "Unknown error") +
+        '</span>';
       button.disabled = false;
       button.textContent = "Submit Agreement →";
     });
 }
-
 
 /* -------------------------------------------------------
    INITIALIZE
