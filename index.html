@@ -7,9 +7,11 @@
 <meta name="theme-color" content="#102d50">
 <meta name="description" content="Inland Apex Leadership Co. — School Event Agreement and Reservation Deposit">
 <title>Inland Apex Leadership Co. | School Onboarding</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <style>
@@ -22,7 +24,9 @@
   --muted:#64748b;
   --line:#dce4ed;
 }
+
 * { box-sizing:border-box; }
+
 body {
   margin:0;
   font-family:Inter,Arial,sans-serif;
@@ -30,12 +34,15 @@ body {
   color:var(--ink);
   line-height:1.55;
 }
+
+/* HEADER */
 header {
   background:var(--navy);
   color:white;
   padding:22px 20px;
   border-bottom:5px solid var(--orange);
 }
+
 .header-inner {
   max-width:1050px;
   margin:auto;
@@ -43,6 +50,7 @@ header {
   align-items:center;
   justify-content:flex-start;
 }
+
 .brand {
   color:#fff;
   font-size:clamp(17px, 3.4vw, 27px);
@@ -51,11 +59,17 @@ header {
   line-height:1.2;
   white-space:nowrap;
 }
-.brand span { color:var(--orange); }
+
+.brand span {
+  color:var(--orange);
+}
+
+/* PAGE LAYOUT */
 main {
   width:min(920px, calc(100% - 28px));
   margin:36px auto 70px;
 }
+
 .panel {
   background:white;
   border:1px solid var(--line);
@@ -63,19 +77,27 @@ main {
   padding:clamp(20px,4vw,38px);
   box-shadow:0 12px 35px rgba(16,45,80,.07);
 }
+
 .hidden { display:none!important; }
+
 h1 {
   color:var(--navy);
   font-size:clamp(27px,4vw,38px);
   line-height:1.15;
   margin:0 0 12px;
 }
+
 h2 {
   color:var(--navy);
   margin-top:0;
 }
-#home h1 { color:var(--orange); }
+
+#home h1 {
+  color:var(--orange);
+}
+
 p { color:#475569; }
+
 .eyebrow {
   color:var(--orange);
   font-size:12px;
@@ -84,16 +106,19 @@ p { color:#475569; }
   text-transform:uppercase;
   margin-bottom:10px;
 }
+
 .intro {
   font-size:16px;
   max-width:680px;
 }
+
 .steps {
   display:flex;
   gap:8px;
   flex-wrap:wrap;
   margin:24px 0;
 }
+
 .step {
   border-radius:30px;
   padding:8px 13px;
@@ -102,10 +127,13 @@ p { color:#475569; }
   font-size:12px;
   font-weight:800;
 }
+
 .step.active {
   background:#fff0e3;
   color:#a94d00;
 }
+
+/* FORM */
 label {
   display:block;
   color:var(--navy);
@@ -113,7 +141,8 @@ label {
   font-size:13px;
   margin:17px 0 7px;
 }
-input, textarea {
+
+input, textarea, select {
   width:100%;
   border:1px solid #cbd5e1;
   border-radius:9px;
@@ -123,15 +152,19 @@ input, textarea {
   color:var(--ink);
   background:white;
 }
-input:focus, textarea:focus {
+
+input:focus, textarea:focus, select:focus {
   outline:3px solid rgba(23,105,170,.13);
   border-color:var(--blue);
 }
+
 .grid {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:0 18px;
 }
+
+/* BUTTONS */
 button, .button {
   border:0;
   border-radius:9px;
@@ -146,39 +179,49 @@ button, .button {
   gap:8px;
   transition:.15s ease;
 }
+
 button:hover, .button:hover {
   transform:translateY(-1px);
   filter:brightness(1.04);
 }
+
 button:disabled {
   opacity:.6;
   cursor:not-allowed;
   transform:none;
 }
+
 .primary {
   background:var(--orange);
   color:#fff;
 }
+
 .secondary {
   background:var(--navy);
   color:#fff;
 }
+
 .outline {
   background:white;
   color:var(--navy);
   border:1px solid #cbd5e1;
 }
+
 .button-row {
   display:flex;
   gap:12px;
   flex-wrap:wrap;
   margin-top:25px;
 }
+
 .button-row button { flex:1; }
+
 .small-note {
   font-size:12px;
   color:var(--muted);
 }
+
+/* SIGNATURE PAD */
 .signature-wrap {
   border:2px solid #cbd5e1;
   border-radius:12px;
@@ -186,6 +229,7 @@ button:disabled {
   background:#fff;
   width:100%;
 }
+
 #signatureCanvas {
   display:block;
   width:100%;
@@ -196,6 +240,7 @@ button:disabled {
   user-select:none;
   -webkit-user-select:none;
 }
+
 .signature-tools {
   border-top:1px solid var(--line);
   padding:9px 12px;
@@ -205,47 +250,60 @@ button:disabled {
   gap:10px;
   background:#f8fafc;
 }
+
 .signature-tools button {
   padding:7px 12px;
   font-size:12px;
 }
+
+/* MESSAGES */
 .error {
   color:#b42318;
   font-size:13px;
   font-weight:700;
   margin-top:10px;
 }
+
 .success {
   color:#167044;
   font-size:14px;
   font-weight:700;
 }
+
+/* PAYMENT */
 .payment-option {
   border:1px solid var(--line);
   border-radius:12px;
   padding:18px;
   margin:13px 0;
 }
+
 .payment-option h3 {
   margin:0 0 5px;
   color:var(--navy);
 }
+
 .payment-option p {
   margin:0 0 12px;
   font-size:14px;
 }
+
 .deposit-amount {
   font-size:38px;
   font-weight:900;
   color:var(--navy);
   margin:8px 0;
 }
+
+/* FOOTER */
 footer {
   text-align:center;
   color:#718096;
   font-size:12px;
   padding:0 20px 35px;
 }
+
+/* AGREEMENT PREVIEW */
 .agreement-preview {
   background:white;
   border:1px solid var(--line);
@@ -255,6 +313,7 @@ footer {
   max-height:650px;
   overflow:auto;
 }
+
 #agreementDocument {
   font-family:Arial,sans-serif;
   color:#111;
@@ -262,6 +321,7 @@ footer {
   line-height:1.38;
   background:white;
 }
+
 #agreementDocument h2 {
   color:#111;
   font-family:Arial,sans-serif;
@@ -269,6 +329,7 @@ footer {
   text-align:center;
   margin:0 0 20px;
 }
+
 #agreementDocument h3 {
   color:#111;
   font-family:Arial,sans-serif;
@@ -276,10 +337,12 @@ footer {
   margin:15px 0 4px;
   page-break-after:avoid;
 }
+
 #agreementDocument p {
   color:#111;
   margin:7px 0;
 }
+
 #agreementDocument .field {
   display:inline-block;
   border-bottom:1px solid #111;
@@ -287,6 +350,7 @@ footer {
   padding:0 3px 2px;
   font-weight:600;
 }
+
 #agreementDocument .signature-image {
   max-width:230px;
   max-height:75px;
@@ -294,34 +358,52 @@ footer {
   display:block;
   margin:3px 0;
 }
+
 #agreementDocument table {
   width:100%;
   border-collapse:collapse;
   margin-top:8px;
   font-size:9.5pt;
 }
+
 #agreementDocument th,
 #agreementDocument td {
   border:1px solid #555;
   padding:5px;
   text-align:left;
 }
-#agreementDocument .signature-section { margin-top:25px; }
-#agreementDocument .legal { white-space:normal; }
+
+#agreementDocument .signature-section {
+  margin-top:25px;
+}
+
+#agreementDocument .legal {
+  white-space:normal;
+}
 
 @media(max-width:620px) {
   .grid { grid-template-columns:1fr; }
+
   header { padding:18px 12px; }
-  .header-inner { justify-content:center; }
+
+  .header-inner {
+    justify-content:center;
+  }
+
   .brand {
     font-size:clamp(15px, 4.1vw, 23px);
     letter-spacing:0;
   }
+
   .button-row { flex-direction:column; }
+
   .button-row button { width:100%; }
+
   .panel { padding:22px 18px; }
+
   .agreement-preview { padding:12px; }
 }
+
 @media print {
   body { background:white; }
   header, footer, main { display:none!important; }
@@ -330,6 +412,7 @@ footer {
 </head>
 
 <body>
+
 <header>
   <div class="header-inner">
     <div class="brand">
@@ -340,186 +423,305 @@ footer {
 
 <main>
 
-<section id="home" class="panel">
-  <h1>LET'S GET YOUR EVENT ON THE CALENDAR</h1>
-  <p class="intro">
-    The following pages are for completing your Event Agreement and serve as a way to submit your Reservation Deposit to secure your Apex Event.
-  </p>
-  <div class="steps">
-    <span class="step active">1. Agreement</span>
-    <span class="step">2. Reservation Deposit</span>
-    <span class="step">3. You're all set</span>
-  </div>
-  <h2>The Event Agreement</h2>
-  <p>
-    You'll be able to review, sign, and download a PDF copy to submit to our team.
-  </p>
-  <button class="primary" onclick="showPage('formPage')">
-    Complete Event Agreement →
-  </button>
-</section>
+  <!-- HOME -->
+  <section id="home" class="panel">
+    <h1>LET'S GET YOUR EVENT ON THE CALENDAR</h1>
 
-<section id="formPage" class="panel hidden">
-  <div class="eyebrow">Step 1 of 3</div>
-  <h1>School &amp; Event Information</h1>
-  <p>
-    Enter your contact and event details below. Please double-check your email address so we can send you a copy of the completed agreement.
-  </p>
-
-  <form id="schoolForm" onsubmit="return false">
-    <label for="customerName">School / Customer Name *</label>
-    <input id="customerName" required placeholder="Example: Riverside Elementary">
-
-    <div class="grid">
-      <div>
-        <label for="eventStart">Event Start Date *</label>
-        <input id="eventStart" type="date" required>
-      </div>
-      <div>
-        <label for="eventEnd">Event End Date *</label>
-        <input id="eventEnd" type="date" required>
-      </div>
-    </div>
-
-    <label for="eventLocation">Event Location *</label>
-    <input id="eventLocation" required placeholder="School address or event location">
-
-    <label for="customerTitle">Your Title / Position *</label>
-    <input id="customerTitle" required placeholder="Example: Principal, PTO President">
-
-    <div class="grid">
-      <div>
-        <label for="customerPhone">Phone Number *</label>
-        <input id="customerPhone" type="tel" required placeholder="(509) 555-1234">
-      </div>
-      <div>
-        <label for="customerEmail">Email Address *</label>
-        <input id="customerEmail" type="email" required placeholder="you@school.org">
-      </div>
-    </div>
-
-    <label>Customer Signature *</label>
-    <p class="small-note">
-      Use your mouse, trackpad, finger, or stylus to sign in the box below.
+    <p class="intro">
+      The following pages are for completing your Event Agreement and serve as a way to submit your Reservation Deposit to secure your Apex Event.
     </p>
 
-    <div class="signature-wrap">
-      <canvas id="signatureCanvas"></canvas>
-      <div class="signature-tools">
-        <span class="small-note">Draw your signature above</span>
-        <button type="button" class="outline" onclick="clearSignature()">
-          Clear / Redraw
+    <div class="steps">
+      <span class="step active">1. Agreement</span>
+      <span class="step">2. Reservation Deposit</span>
+      <span class="step">3. You're all set</span>
+    </div>
+
+    <h2>The Event Agreement</h2>
+
+    <p>
+      You'll be able to review, sign, and download a PDF copy to submit to our team.
+    </p>
+
+    <button class="primary" onclick="showPage('formPage')">
+      Complete Event Agreement →
+    </button>
+  </section>
+
+
+  <!-- FORM -->
+  <section id="formPage" class="panel hidden">
+    <div class="eyebrow">Step 1 of 3</div>
+
+    <h1>School &amp; Event Information</h1>
+
+    <p>
+      Enter your contact and event details below. Please double-check your email address so we can send you a copy of the completed agreement.
+    </p>
+
+    <form id="schoolForm" onsubmit="return false">
+
+      <label for="customerName">School / Customer Name *</label>
+      <input
+        id="customerName"
+        required
+        placeholder="Example: Riverside Elementary"
+      >
+
+      <label for="customerGrades">Grades *</label>
+      <input
+        id="customerGrades"
+        required
+        placeholder="Example: K–5 or Grades 1–6"
+      >
+
+      <label for="eventName">Event Name</label>
+      <select id="eventName">
+        <option value="">Leave Blank For Now</option>
+        <option value="Apex Fun Run">Apex Fun Run</option>
+        <option value="Apex Glow Run">Apex Glow Run</option>
+      </select>
+
+      <div class="grid">
+        <div>
+          <label for="eventStart">Event Start Date *</label>
+          <input id="eventStart" type="date" required>
+        </div>
+
+        <div>
+          <label for="eventEnd">Event End Date *</label>
+          <input id="eventEnd" type="date" required>
+        </div>
+      </div>
+
+      <label for="eventLocation">Event Location *</label>
+      <input
+        id="eventLocation"
+        required
+        placeholder="School address or event location"
+      >
+
+      <label for="customerTitle">Your Title / Position *</label>
+      <input
+        id="customerTitle"
+        required
+        placeholder="Example: Principal, PTO President"
+      >
+
+      <div class="grid">
+        <div>
+          <label for="customerPhone">Phone Number *</label>
+          <input
+            id="customerPhone"
+            type="tel"
+            required
+            placeholder="(509) 555-1234"
+          >
+        </div>
+
+        <div>
+          <label for="customerEmail">Email Address *</label>
+          <input
+            id="customerEmail"
+            type="email"
+            required
+            placeholder="you@school.org"
+          >
+        </div>
+      </div>
+
+      <label>Customer Signature *</label>
+
+      <p class="small-note">
+        Use your mouse, trackpad, finger, or stylus to sign in the box below.
+      </p>
+
+      <div class="signature-wrap">
+        <canvas id="signatureCanvas"></canvas>
+
+        <div class="signature-tools">
+          <span class="small-note">Draw your signature above</span>
+
+          <button
+            type="button"
+            class="outline"
+            onclick="clearSignature()"
+          >
+            Clear / Redraw
+          </button>
+        </div>
+      </div>
+
+      <div id="formError" class="error" role="alert"></div>
+
+      <div class="button-row">
+        <button
+          type="button"
+          class="outline"
+          onclick="showPage('home')"
+        >
+          Back
+        </button>
+
+        <button
+          type="button"
+          class="primary"
+          onclick="prepareAgreement()"
+        >
+          Review Agreement →
         </button>
       </div>
+
+    </form>
+  </section>
+
+
+  <!-- AGREEMENT -->
+  <section id="agreementPage" class="panel hidden">
+    <div class="eyebrow">Step 1 of 3 · Review &amp; Submit</div>
+
+    <h1>Your Apex Event Agreement</h1>
+
+    <p>
+      Review the agreement below. Your information and drawn signature have been added to the customer fields. You can download a PDF copy for your records and submit the signed agreement to our team.
+    </p>
+
+    <div class="agreement-preview">
+      <div id="agreementDocument"></div>
     </div>
 
-    <div id="formError" class="error" role="alert"></div>
+    <div id="submitStatus" class="small-note" style="margin-top:15px"></div>
 
     <div class="button-row">
-      <button type="button" class="outline" onclick="showPage('home')">
-        Back
+      <button
+        class="outline"
+        onclick="showPage('formPage')"
+      >
+        Back to Edit
       </button>
-      <button type="button" class="primary" onclick="prepareAgreement()">
-        Review Agreement →
+
+      <button
+        class="secondary"
+        onclick="downloadAgreement()"
+      >
+        Download PDF
+      </button>
+
+      <button
+        class="primary"
+        id="submitButton"
+        onclick="submitAgreement()"
+      >
+        Submit Agreement →
       </button>
     </div>
-  </form>
-</section>
 
-<section id="agreementPage" class="panel hidden">
-  <div class="eyebrow">Step 1 of 3 · Review &amp; Submit</div>
-  <h1>Your Apex Event Agreement</h1>
-  <p>
-    Review the agreement below. Your information and drawn signature have been added to the customer fields. You can download a PDF copy for your records and submit the signed agreement to our team.
-  </p>
-
-  <div class="agreement-preview">
-    <div id="agreementDocument"></div>
-  </div>
-
-  <div id="submitStatus" class="small-note" style="margin-top:15px"></div>
-
-  <div class="button-row">
-    <button class="outline" onclick="showPage('formPage')">
-      Back to Edit
-    </button>
-    <button class="secondary" onclick="downloadAgreement()">
-      Download PDF
-    </button>
-    <button class="primary" id="submitButton" onclick="submitAgreement()">
-      Submit Agreement →
-    </button>
-  </div>
-
-  <p class="small-note">
-    Please download your copy before leaving this page. The submission process will also email a copy to Inland Apex Leadership Co.
-  </p>
-</section>
-
-<section id="paymentPage" class="panel hidden">
-  <div class="eyebrow">Step 2 of 3</div>
-  <h1>Reservation Deposit</h1>
-  <p>
-    Thanks for completing your agreement! The next step is your $750 Reservation Deposit, which reserves your event with Inland Apex Leadership Co.
-  </p>
-
-  <div class="deposit-amount">$750</div>
-
-  <div class="payment-option">
-    <h3>Credit / Debit Card</h3>
-    <p>Pay securely through Square using a credit or debit card.</p>
-    <a class="button primary" href="https://square.link/u/h1gP4Q8f" target="_blank" rel="noopener">
-      Pay Reservation Deposit →
-    </a>
-  </div>
-
-  <div class="payment-option">
-    <h3>ACH Direct Deposit</h3>
-    <p>
-      Prefer to pay by ACH? Contact Bradley and we'll provide the direct deposit instructions securely.
+    <p class="small-note">
+      Please download your copy before leaving this page. The submission process will also email a copy to Inland Apex Leadership Co.
     </p>
-    <a class="button secondary" href="mailto:Bradley@apexleadershipco.com?subject=ACH%20Instructions%20-%20Reservation%20Deposit">
-      Request ACH Instructions
-    </a>
-  </div>
+  </section>
 
-  <div class="payment-option">
-    <h3>Check</h3>
-    <p>Checks can be made payable to:</p>
-    <strong>Inland Apex Leadership Co. LLC</strong>
-  </div>
 
-  <p class="small-note">
-    The Reservation Deposit is the $750 Booking Fee described in the Event Agreement and is applied as provided in that agreement.
-  </p>
+  <!-- PAYMENT -->
+  <section id="paymentPage" class="panel hidden">
+    <div class="eyebrow">Step 2 of 3</div>
 
-  <div class="button-row">
-    <button class="outline" onclick="showPage('agreementPage')">
-      Back to Agreement
+    <h1>Reservation Deposit</h1>
+
+    <p>
+      Thanks for completing your agreement! The next step is your $750 Reservation Deposit, which reserves your event with Inland Apex Leadership Co.
+    </p>
+
+    <div class="deposit-amount">$750</div>
+
+    <div class="payment-option">
+      <h3>Credit / Debit Card</h3>
+
+      <p>
+        Pay securely through Square using a credit or debit card.
+      </p>
+
+      <a
+        class="button primary"
+        href="https://square.link/u/h1gP4Q8f"
+        target="_blank"
+        rel="noopener"
+      >
+        Pay Reservation Deposit →
+      </a>
+    </div>
+
+    <div class="payment-option">
+      <h3>ACH Direct Deposit</h3>
+
+      <p>
+        Prefer to pay by ACH? Contact Bradley and we'll provide the direct deposit instructions securely.
+      </p>
+
+      <a
+        class="button secondary"
+        href="mailto:Bradley@apexleadershipco.com?subject=ACH%20Instructions%20-%20Reservation%20Deposit"
+      >
+        Request ACH Instructions
+      </a>
+    </div>
+
+    <div class="payment-option">
+      <h3>Check</h3>
+
+      <p>Checks can be made payable to:</p>
+
+      <strong>Inland Apex Leadership Co. LLC</strong>
+    </div>
+
+    <p class="small-note">
+      The Reservation Deposit is the $750 Booking Fee described in the Event Agreement and is applied as provided in that agreement.
+    </p>
+
+    <div class="button-row">
+      <button
+        class="outline"
+        onclick="showPage('agreementPage')"
+      >
+        Back to Agreement
+      </button>
+
+      <button
+        class="primary"
+        onclick="showPage('thankYouPage')"
+      >
+        Continue →
+      </button>
+    </div>
+  </section>
+
+
+  <!-- THANK YOU -->
+  <section id="thankYouPage" class="panel hidden">
+    <div class="eyebrow">Step 3 of 3 · Thank You</div>
+
+    <h1>We're excited to work with you!</h1>
+
+    <p class="intro">
+      Thank you for taking the time to complete your Apex Event Agreement. Our team is looking forward to serving your school and making this a great event!
+    </p>
+
+    <p>
+      If you haven't already, please complete your $750 Reservation Deposit using the payment options above.
+    </p>
+
+    <p>
+      Questions? Reach out to Bradley at
+      <a href="mailto:Bradley@apexleadershipco.com">Bradley@apexleadershipco.com</a>.
+    </p>
+
+    <button
+      class="secondary"
+      onclick="showPage('paymentPage')"
+    >
+      View Payment Options
     </button>
-    <button class="primary" onclick="showPage('thankYouPage')">
-      Continue →
-    </button>
-  </div>
-</section>
-
-<section id="thankYouPage" class="panel hidden">
-  <div class="eyebrow">Step 3 of 3 · Thank You</div>
-  <h1>We're excited to work with you!</h1>
-  <p class="intro">
-    Thank you for taking the time to complete your Apex Event Agreement. Our team is looking forward to serving your school and making this a great event!
-  </p>
-  <p>
-    If you haven't already, please complete your $750 Reservation Deposit using the payment options above.
-  </p>
-  <p>
-    Questions? Reach out to Bradley at
-    <a href="mailto:Bradley@apexleadershipco.com">Bradley@apexleadershipco.com</a>.
-  </p>
-  <button class="secondary" onclick="showPage('paymentPage')">
-    View Payment Options
-  </button>
-</section>
+  </section>
 
 </main>
 
@@ -528,27 +730,39 @@ footer {
   Questions? Bradley@apexleadershipco.com
 </footer>
 
-<iframe name="submissionFrame" id="submissionFrame" title="Agreement submission" style="display:none"></iframe>
+<iframe
+  name="submissionFrame"
+  id="submissionFrame"
+  title="Agreement submission"
+  style="display:none"
+></iframe>
+
 
 <script>
+
 /*
   IMPORTANT:
   After deploying Google Apps Script, paste its Web App URL below.
 */
 const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
 
+
+/* -------------------------------------------------------
+   AGREEMENT TEXT
+------------------------------------------------------- */
+
 const APEX_AGREEMENT_TEXT = `
-<p>This Apex Event Agreement Traditional (the “Agreement”) is entered into effective as of the <span class="field">{{EFFECTIVE_DATE}}</span> (“Effective Date”), by and between Inland Apex Leadership Co. LLC (hereinafter “Apex”) and <span class="field">{{CUSTOMER}}</span> (“Customer”). Customer’s profile: Grades ________ Population _________________.</p>
+<p>This Apex Event Agreement Traditional (the “Agreement”) is entered into effective as of the <span class="field">{{EFFECTIVE_DATE}}</span> (“Effective Date”), by and between Inland Apex Leadership Co. LLC (hereinafter “Apex”) and <span class="field">{{CUSTOMER}}</span> (“Customer”). Customer’s profile: Grades <span class="field">{{GRADES}}</span>.</p>
 
 <p>WHEREAS, Customer desires to organize an event and conduct related promotional and educational activities as set forth below (collectively, the “Event”), in order to promote Customer as well as raise funds for Customer’s desired needs or purposes;</p>
 
 <p>WHEREAS, Apex is in the business of organizing, marketing, and putting on fundraising events such as the Event.</p>
 
-<p>NOW, THEREFORE, for and in consideration of the terms and conditions hereof, the parties hereto do hereby agree as follows:</p>
+<p>NOW, THEREFORE, for and in consideration of the terms and conditions set forth herein, the parties hereto do hereby agree as follows:</p>
 
 <h3>Apex Services.</h3>
 <p>Apex agrees to plan, organize, market, promote, and conduct the Event based on the following Event details:</p>
-<p>Event Name: _______________</p>
+<p>Event Name: <span class="field">{{EVENT_NAME}}</span></p>
 <p>Event Date: <span class="field">{{EVENT_DATE}}</span></p>
 <p>Event Location: <span class="field">{{EVENT_LOCATION}}</span></p>
 <p>Such services shall include the following: (i) marketing and promotional activities in connection with the Event in order to increase participation including presentations to students and teachers, including hosting a webpage for the Event within Apex’s website; (ii) contracting with sponsors; (iii) coordinate the Event course design/layout, water stations, starting lines, and finish lines; (iv) provide participant lap markers and coordinate any prizes, awards, or any special recognitions; and (v) maintain commercial general liability insurance with minimum policy limits of $1,000,000 per occurrence to cover liability for bodily injury or property damage arising out of Apex’s activities in connection with the Event.</p>
@@ -566,7 +780,7 @@ const APEX_AGREEMENT_TEXT = `
 <p>Customers shall only disclose to Apex those student records that qualify as “directory information” under the Family Educational Rights and Privacy Act (FERPA), 20 U.S.C. § 1232g, and its implementing regulations. Customer represents and warrants that it has designated such information as directory information in accordance with FERPA and has provided appropriate notice to parents, guardians and eligible students. Apex may use directory information received from Customer, as well as de-identified metadata and other aggregated, non-personally identifiable information derived from the use of its services, for its own internal business, research, and product development purposes, provided such use complies with applicable law. Customers shall provide parents, guardians and eligible students with the opportunity to opt out of the disclosure of directory information to Apex, in accordance with FERPA requirements. The customer is solely responsible for managing and honoring such opt-out requests. Additionally, customers shall be responsible for obtaining any required verifiable parental consent under the Children’s Online Privacy Protection Act (COPPA), 15 U.S.C. §§ 6501–6506. Customer acknowledges and agrees that it is acting as the agent for the parents for purposes of COPPA compliance and assumes full responsibility for ensuring such compliance. Notwithstanding the foregoing, the parties do not intend for Apex to collect personally identifiable information directly from children under the age of 13. Customer acknowledges and agrees that Apex may collect, use and disclose personally identifiable information as set forth in Apex’s privacy policy located at [myapexevent.com/home/privacy]. Customer further acknowledges and agrees that HeritagePay has its own privacy policy located at [https://heritagepay.myapexevent.com/terms] which shall govern information collected and/or used by HeritagePay.</p>
 
 <h3>Term and Termination.</h3>
-<p>This Agreement shall commence on the Effective Date and will terminate one year from the date of Customer’s Event or when there are no further payment questions outstanding from sponsors, whichever is later (the “Closing Date”). Either party may terminate this Agreement before the “Closing Date” upon the material breach of the other party, which breach is not cured upon ten (10) days written notice from the non-breaching party. In the event of termination, all services shall terminate except that, Apex may elect in its sole discretion to continue providing one or more of its online marketing and promotional services through the Closing Date in order to help Customer complete its fundraising efforts.</p>
+<p>This Agreement shall commence on the Effective Date and will terminate one year from the date of Customer’s Event or when there are no further payment questions outstanding from sponsors, whichever is later (the “Closing Date”). Either party may terminate this Agreement before the “Closing Date” upon the material breach of the other party, which breach is not cured upon ten (10) days written notice from the non-breaching party. In the event of termination, all services shall terminate except that , Apex may elect in its sole discretion to continue providing one or more of its online marketing and promotional services through the Closing Date in order to help Customer complete its fundraising efforts.</p>
 
 <h3>Limitations of Liability.</h3>
 <h3>Disclaimer of Damages.</h3>
@@ -647,11 +861,13 @@ const APEX_AGREEMENT_TEXT = `
 <tr><td>$30,001</td><td>$35,000</td><td>51%</td><td>49%</td></tr>
 <tr><td>$0</td><td>$30,000</td><td>50%</td><td>50%</td></tr>
 </table>
-<p style="margin-top:20px">Customer Initials: ______ (this confirms you have seen this portion)</p>
+
 `;
 
 
-/* PAGE NAVIGATION */
+/* -------------------------------------------------------
+   PAGE NAVIGATION
+------------------------------------------------------- */
 
 function showPage(id) {
   document.querySelectorAll("main > section").forEach(section => {
@@ -668,6 +884,11 @@ function showPage(id) {
     behavior:"smooth"
   });
 
+  /*
+    IMPORTANT:
+    Resize the signature canvas only after its page is visible.
+    This fixes the original zero-width canvas issue.
+  */
   if (id === "formPage") {
     requestAnimationFrame(() => {
       requestAnimationFrame(resizeSignatureCanvas);
@@ -676,7 +897,9 @@ function showPage(id) {
 }
 
 
-/* SIGNATURE PAD */
+/* -------------------------------------------------------
+   SIGNATURE PAD
+------------------------------------------------------- */
 
 let canvas;
 let ctx;
@@ -696,6 +919,7 @@ function setupSignature() {
   canvas.addEventListener("pointercancel", stopSignature);
   canvas.addEventListener("lostpointercapture", stopSignature);
 
+  // The form starts hidden, so the first usable resize happens when it opens.
   requestAnimationFrame(resizeSignatureCanvas);
 
   if ("ResizeObserver" in window) {
@@ -723,8 +947,8 @@ function resizeSignatureCanvas() {
 
   if (canvas.width === newWidth && canvas.height === newHeight) return;
 
+  // Preserve anything already drawn when the canvas changes size.
   let previousCanvas = null;
-
   if (signatureHasInk && canvas.width > 0 && canvas.height > 0) {
     previousCanvas = document.createElement("canvas");
     previousCanvas.width = canvas.width;
@@ -738,6 +962,7 @@ function resizeSignatureCanvas() {
   ctx = canvas.getContext("2d");
   if (!ctx) return;
 
+  // All drawing coordinates below are expressed in CSS pixels.
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   configureSignatureBrush();
 
@@ -761,8 +986,8 @@ function configureSignatureBrush() {
 function getPointerPosition(event) {
   const rect = canvas.getBoundingClientRect();
   return {
-    x:event.clientX - rect.left,
-    y:event.clientY - rect.top
+    x: event.clientX - rect.left,
+    y: event.clientY - rect.top
   };
 }
 
@@ -778,7 +1003,9 @@ function startSignature(event) {
 
   try {
     canvas.setPointerCapture(event.pointerId);
-  } catch (error) {}
+  } catch (error) {
+    // Drawing can still proceed if pointer capture is unavailable.
+  }
 
   const point = getPointerPosition(event);
   ctx.beginPath();
@@ -834,8 +1061,9 @@ function clearSignature() {
   activePointerId = null;
 }
 
-
-/* FORM DATA AND HELPERS */
+/* -------------------------------------------------------
+   FORM DATA AND HELPERS
+------------------------------------------------------- */
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -862,6 +1090,8 @@ function formatDate(value) {
 function getFormData() {
   return {
     customer:document.getElementById("customerName").value.trim(),
+    grades:document.getElementById("customerGrades").value.trim(),
+    eventName:document.getElementById("eventName").value,
     start:document.getElementById("eventStart").value,
     end:document.getElementById("eventEnd").value,
     location:document.getElementById("eventLocation").value.trim(),
@@ -872,7 +1102,9 @@ function getFormData() {
 }
 
 
-/* BUILD AGREEMENT */
+/* -------------------------------------------------------
+   BUILD AGREEMENT
+------------------------------------------------------- */
 
 function prepareAgreement() {
   const form = document.getElementById("schoolForm");
@@ -882,6 +1114,10 @@ function prepareAgreement() {
 
   if (!form.reportValidity()) return;
 
+  /*
+    Check that the signature canvas is actually visible
+    and has been signed.
+  */
   if (!signatureHasInk) {
     error.textContent = "Please draw your signature before continuing.";
     return;
@@ -910,23 +1146,58 @@ function prepareAgreement() {
   ].join("-");
 
   let html = APEX_AGREEMENT_TEXT
-    .replaceAll("{{EFFECTIVE_DATE}}", escapeHtml(formatDate(effectiveDate)))
-    .replaceAll("{{CUSTOMER}}", escapeHtml(data.customer))
-    .replaceAll("{{EVENT_DATE}}", escapeHtml(eventDate))
-    .replaceAll("{{EVENT_LOCATION}}", escapeHtml(data.location))
-    .replaceAll("{{TITLE}}", escapeHtml(data.title))
-    .replaceAll("{{PHONE}}", escapeHtml(data.phone))
-    .replaceAll("{{EMAIL}}", escapeHtml(data.email))
-    .replaceAll("{{SIGNATURE}}", currentSignature);
+    .replaceAll(
+      "{{EFFECTIVE_DATE}}",
+      escapeHtml(formatDate(effectiveDate))
+    )
+    .replaceAll(
+      "{{CUSTOMER}}",
+      escapeHtml(data.customer)
+    )
+    .replaceAll(
+      "{{GRADES}}",
+      escapeHtml(data.grades)
+    )
+    .replaceAll(
+      "{{EVENT_NAME}}",
+      data.eventName ? escapeHtml(data.eventName) : "_______________"
+    )
+    .replaceAll(
+      "{{EVENT_DATE}}",
+      escapeHtml(eventDate)
+    )
+    .replaceAll(
+      "{{EVENT_LOCATION}}",
+      escapeHtml(data.location)
+    )
+    .replaceAll(
+      "{{TITLE}}",
+      escapeHtml(data.title)
+    )
+    .replaceAll(
+      "{{PHONE}}",
+      escapeHtml(data.phone)
+    )
+    .replaceAll(
+      "{{EMAIL}}",
+      escapeHtml(data.email)
+    )
+    .replaceAll(
+      "{{SIGNATURE}}",
+      currentSignature
+    );
 
   document.getElementById("agreementDocument").innerHTML = html;
+
   document.getElementById("submitStatus").textContent = "";
 
   showPage("agreementPage");
 }
 
 
-/* PDF GENERATION */
+/* -------------------------------------------------------
+   PDF GENERATION
+------------------------------------------------------- */
 
 async function makePdfBlob() {
   if (typeof html2pdf === "undefined") {
@@ -971,10 +1242,13 @@ async function makePdfBlob() {
 }
 
 
-/* DOWNLOAD AGREEMENT */
+/* -------------------------------------------------------
+   DOWNLOAD AGREEMENT
+------------------------------------------------------- */
 
 async function downloadAgreement() {
   const status = document.getElementById("submitStatus");
+
   status.textContent = "Preparing your PDF...";
 
   try {
@@ -985,6 +1259,7 @@ async function downloadAgreement() {
     const link = document.createElement("a");
 
     link.href = url;
+
     link.download =
       "Apex-Event-Agreement-" +
       data.customer.replace(/[^a-z0-9]+/gi, "-") +
@@ -1001,13 +1276,16 @@ async function downloadAgreement() {
 
   } catch (error) {
     console.error(error);
+
     status.textContent =
       "We couldn't create the PDF. Please try again or contact Bradley.";
   }
 }
 
 
-/* SUBMIT AGREEMENT TO GOOGLE APPS SCRIPT */
+/* -------------------------------------------------------
+   SUBMIT AGREEMENT TO GOOGLE APPS SCRIPT
+------------------------------------------------------- */
 
 function submitAgreement() {
   const status = document.getElementById("submitStatus");
@@ -1027,6 +1305,7 @@ function submitAgreement() {
 
   button.disabled = true;
   button.textContent = "Preparing PDF...";
+
   status.textContent =
     "Preparing your signed agreement for secure submission...";
 
@@ -1039,6 +1318,7 @@ function submitAgreement() {
         const data = getFormData();
 
         const form = document.createElement("form");
+
         form.method = "POST";
         form.action = GOOGLE_SCRIPT_URL;
         form.target = "submissionFrame";
@@ -1046,17 +1326,21 @@ function submitAgreement() {
 
         const fields = {
           pdfBase64:base64,
+
           filename:
             "Apex-Event-Agreement-" +
             data.customer.replace(/[^a-z0-9]+/gi, "-") +
             ".pdf",
+
           customerName:data.customer,
           customerEmail:data.email,
+
           eventDate:
             formatDate(data.start) +
             (data.end !== data.start
               ? " – " + formatDate(data.end)
               : ""),
+
           website:"Inland Apex Leadership Co. website",
           websiteEmail:"Bradley@apexleadershipco.com",
           websitePhone:data.phone,
@@ -1067,9 +1351,11 @@ function submitAgreement() {
 
         Object.entries(fields).forEach(([name, value]) => {
           const input = document.createElement("input");
+
           input.type = "hidden";
           input.name = name;
           input.value = value;
+
           form.appendChild(input);
         });
 
@@ -1081,12 +1367,18 @@ function submitAgreement() {
         form.submit();
         form.remove();
 
+        /*
+          This fallback does not prove the email was delivered.
+          It simply gives the submission process time to complete.
+          Confirm receipt in the Google Drive folder and email inbox.
+        */
         setTimeout(() => {
           status.innerHTML =
             '<span class="error">Please confirm receipt with Bradley before leaving this page. Keep your downloaded PDF for your records.</span>';
 
           button.disabled = false;
           button.textContent = "Try Submission Again";
+
         }, 20000);
       };
 
@@ -1112,12 +1404,15 @@ function submitAgreement() {
 }
 
 
-/* INITIALIZE */
+/* -------------------------------------------------------
+   INITIALIZE
+------------------------------------------------------- */
 
 document.addEventListener("DOMContentLoaded", () => {
   setupSignature();
 });
 
 </script>
+
 </body>
 </html>
